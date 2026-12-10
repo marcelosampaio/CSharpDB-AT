@@ -1,0 +1,27 @@
+@page
+@model CSharpDB_AT.Pages.Discounts.IndexModel
+
+@{
+    ViewData["Title"] = "Calculadora de Desconto";
+}
+
+<h1>Calculadora de Desconto</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Preco" class="form-label">Preço do pacote turístico (R$)</label>
+        <input asp-for="Preco" class="form-control" type="number" step="0.01" min="0.01" />
+        <span asp-validation-for="Preco" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Calcular desconto</button>
+</form>
+
+@if (Model.PrecoComDesconto.HasValue)
+{
+    <div class="alert alert-success mt-3">
+        <p>Preço original: @Model.Preco?.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))</p>
+        <p>Desconto aplicado: 10%</p>
+        <strong>Preço com desconto: @Model.PrecoComDesconto.Value.ToString("C2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))</strong>
+    </div>
+}
