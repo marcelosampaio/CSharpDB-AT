@@ -4,6 +4,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
 builder.Services.AddScoped<DiscountService>();
+builder.Services.AddScoped<LoggingService>();
 
 var app = builder.Build();
 
