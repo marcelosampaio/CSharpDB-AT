@@ -9,6 +9,7 @@ builder.Services.AddScoped<LoggingService>();
 builder.Services.AddScoped<ReservationService>();
 builder.Services.AddScoped<CapacityMonitoringService>();
 builder.Services.AddSingleton<PacoteTuristicoCatalogService>();
+builder.Services.AddScoped<NoteService>();
 
 var app = builder.Build();
 
@@ -19,6 +20,17 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path.StartsWithSegments("/files"))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+
+    await next();
+});
+
 app.UseStaticFiles();
 
 app.UseRouting();
