@@ -1,0 +1,29 @@
+@page
+@model CSharpDB_AT.Pages.Reservations.CreateReservaModel
+
+@{
+    ViewData["Title"] = "Cadastrar Reserva";
+}
+
+<h1>Cadastrar Reserva</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Reserva.PacoteTuristico.Titulo" class="form-label">Título do pacote turístico</label>
+        <input asp-for="Reserva.PacoteTuristico.Titulo" class="form-control" />
+        <span asp-validation-for="Reserva.PacoteTuristico.Titulo" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cadastrar</button>
+</form>
+
+@if (Model.SuccessMessage is not null)
+{
+    <div class="alert alert-success mt-3">
+        @Model.SuccessMessage
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
