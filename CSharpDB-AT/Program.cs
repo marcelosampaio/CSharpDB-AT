@@ -1,4 +1,6 @@
+using CSharpDB_AT.Data;
 using CSharpDB_AT.Services;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +13,10 @@ builder.Services.AddScoped<CapacityMonitoringService>();
 builder.Services.AddSingleton<PacoteTuristicoCatalogService>();
 builder.Services.AddScoped<NoteService>();
 
+builder.Services.AddDbContext<CSharpDBATContext>(options =>
+    options.UseSqlite(
+        builder.Configuration.GetConnectionString("DefaultConnection")));
+
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
@@ -20,6 +26,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
 app.Use(async (context, next) =>
 {
     if (context.Request.Path.StartsWithSegments("/files"))
@@ -40,7 +47,6 @@ app.UseAuthorization();
 app.MapRazorPages();
 
 // teste de capacidade ultrapassada
-//
 using (var scope = app.Services.CreateScope())
 {
     var capacityMonitoring = scope.ServiceProvider

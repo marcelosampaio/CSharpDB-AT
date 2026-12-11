@@ -14,4 +14,23 @@ public class CSharpDBATContext : DbContext
     public DbSet<Destino> Destinos => Set<Destino>();
     public DbSet<PacoteTuristico> PacotesTuristicos => Set<PacoteTuristico>();
     public DbSet<Reserva> Reservas => Set<Reserva>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.Entity<Reserva>()
+            .HasOne(reserva => reserva.Cliente)
+            .WithMany(cliente => cliente.Reservas)
+            .HasForeignKey(reserva => reserva.ClienteId);
+
+        modelBuilder.Entity<Reserva>()
+            .HasOne(reserva => reserva.PacoteTuristico)
+            .WithMany(pacote => pacote.Reservas)
+            .HasForeignKey(reserva => reserva.PacoteTuristicoId);
+
+        modelBuilder.Entity<PacoteTuristico>()
+            .HasMany(pacote => pacote.Destinos)
+            .WithMany(destino => destino.PacotesTuristicos);
+    }
 }
