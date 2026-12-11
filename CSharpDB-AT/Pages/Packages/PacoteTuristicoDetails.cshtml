@@ -1,0 +1,19 @@
+@page "{id:int}"
+@model CSharpDB_AT.Pages.Packages.PacoteTuristicoDetailsModel
+
+@{
+    ViewData["Title"] = "Detalhes do Pacote Turístico";
+}
+
+<h1>Detalhes do Pacote Turístico</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Identificador</dt>
+    <dd class="col-sm-9">@Model.PacoteTuristico!.Id</dd>
+
+    <dt class="col-sm-3">Título</dt>
+    <dd class="col-sm-9">@Model.PacoteTuristico.Titulo</dd>
+
+    <dt class="col-sm-3">Capacidade máxima</dt>
+    <dd class="col-sm-9">@Model.PacoteTuristico.CapacidadeMaxima</dd>
+</dl>

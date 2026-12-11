@@ -8,6 +8,7 @@ builder.Services.AddScoped<DiscountService>();
 builder.Services.AddScoped<LoggingService>();
 builder.Services.AddScoped<ReservationService>();
 builder.Services.AddScoped<CapacityMonitoringService>();
+builder.Services.AddSingleton<PacoteTuristicoCatalogService>();
 
 var app = builder.Build();
 
