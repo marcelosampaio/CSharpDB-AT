@@ -7,6 +7,7 @@ builder.Services.AddRazorPages();
 builder.Services.AddScoped<DiscountService>();
 builder.Services.AddScoped<LoggingService>();
 builder.Services.AddScoped<ReservationService>();
+builder.Services.AddScoped<CapacityMonitoringService>();
 
 var app = builder.Build();
 
@@ -24,5 +25,15 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapRazorPages();
+
+// teste de capacidade ultrapassada
+//
+using (var scope = app.Services.CreateScope())
+{
+    var capacityMonitoring = scope.ServiceProvider
+        .GetRequiredService<CapacityMonitoringService>();
+
+    capacityMonitoring.SimulateCapacity();
+}
 
 app.Run();
