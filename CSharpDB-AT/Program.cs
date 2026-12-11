@@ -3,8 +3,10 @@ using CSharpDB_AT.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
+
 builder.Services.AddScoped<DiscountService>();
 builder.Services.AddScoped<LoggingService>();
+builder.Services.AddScoped<ReservationService>();
 
 var app = builder.Build();
 
@@ -15,13 +17,12 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 
 app.UseRouting();
 
 app.UseAuthorization();
 
-app.MapStaticAssets();
-app.MapRazorPages()
-    .WithStaticAssets();
+app.MapRazorPages();
 
 app.Run();

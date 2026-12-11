@@ -1,0 +1,42 @@
+@page
+@model CSharpDB_AT.Pages.Reservations.IndexModel
+
+@{
+    ViewData["Title"] = "Cálculo de Reserva";
+}
+
+<h1>Cálculo de Reserva</h1>
+
+<p>Informe a quantidade de dias e o valor da diária para calcular o valor total da reserva.</p>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Dias" class="form-label">Quantidade de dias</label>
+        <input asp-for="Dias" type="number" min="1" class="form-control" />
+        <span asp-validation-for="Dias" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PrecoDiaria" class="form-label">Valor da diária (R$)</label>
+        <input asp-for="PrecoDiaria" type="number" min="0.01" step="0.01" class="form-control" />
+        <span asp-validation-for="PrecoDiaria" class="text-danger"></span>
+    </div>
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <button type="submit" class="btn btn-primary">Calcular valor total</button>
+</form>
+
+@if (Model.ValorTotal.HasValue)
+{
+    <div class="mt-4">
+        <h2>Resultado</h2>
+        <p>Quantidade de dias: @Model.Dias</p>
+        <p>Valor da diária: @Model.PrecoDiaria?.ToString("C2", new System.Globalization.CultureInfo("pt-BR"))</p>
+        <p><strong>Valor total: @Model.ValorTotal.Value.ToString("C2", new System.Globalization.CultureInfo("pt-BR"))</strong></p>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
