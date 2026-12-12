@@ -1,0 +1,41 @@
+@page
+@model CSharpDB_AT.Pages.Login.IndexModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm mt-5">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4">Acesso ao Sistema</h2>
+
+                <form method="post">
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div class="mb-3">
+                        <label asp-for="Usuario" class="form-label">Usuário</label>
+                        <input asp-for="Usuario" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Senha" class="form-label">Senha</label>
+                        <input asp-for="Senha" type="password" class="form-control" />
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Erro))
+                    {
+                        <div class="alert alert-danger">
+                            @Model.Erro
+                        </div>
+                    }
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Entrar
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

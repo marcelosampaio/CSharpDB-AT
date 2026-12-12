@@ -1,62 +1,62 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using CSharpDB_AT.Data;
 using CSharpDB_AT.Models;
+using Microsoft.AspNetCore.Authorization;
 
-namespace CSharpDB_AT.Pages.Clients
+namespace CSharpDB_AT.Pages.Clients;
+
+
+[Authorize]
+public class DeleteModel : PageModel
 {
-    public class DeleteModel : PageModel
+    private readonly CSharpDBATContext _context;
+
+    public DeleteModel(CSharpDBATContext context)
     {
-        private readonly CSharpDB_AT.Data.CSharpDBATContext _context;
+        _context = context;
+    }
 
-        public DeleteModel(CSharpDB_AT.Data.CSharpDBATContext context)
+    [BindProperty]
+    public Cliente Cliente { get; set; } = default!;
+
+    public async Task<IActionResult> OnGetAsync(int? id)
+    {
+        if (id == null)
         {
-            _context = context;
-        }
-
-        [BindProperty]
-        public Cliente Cliente { get; set; } = default!;
-
-        public async Task<IActionResult> OnGetAsync(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var cliente = await _context.Clientes.FirstOrDefaultAsync(m => m.Id == id);
-
-            if (cliente is not null)
-            {
-                Cliente = cliente;
-
-                return Page();
-            }
-
             return NotFound();
         }
 
-        public async Task<IActionResult> OnPostAsync(int? id)
+        var cliente = await _context.Clientes
+            .FirstOrDefaultAsync(cliente => cliente.Id == id);
+
+        if (cliente == null)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var cliente = await _context.Clientes.FindAsync(id);
-            if (cliente != null)
-            {
-                Cliente = cliente;
-                _context.Clientes.Remove(Cliente);
-                await _context.SaveChangesAsync();
-            }
-
-            return RedirectToPage("./Index");
+            return NotFound();
         }
+
+        Cliente = cliente;
+
+        return Page();
+    }
+
+    public async Task<IActionResult> OnPostAsync(int? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var cliente = await _context.Clientes
+            .FirstOrDefaultAsync(cliente => cliente.Id == id);
+
+        if (cliente != null)
+        {
+            cliente.DeletedAt = DateTime.UtcNow;
+            await _context.SaveChangesAsync();
+        }
+
+        return RedirectToPage("./Index");
     }
 }

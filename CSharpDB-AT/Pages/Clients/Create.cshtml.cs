@@ -7,9 +7,12 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using CSharpDB_AT.Data;
 using CSharpDB_AT.Models;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace CSharpDB_AT.Pages.Clients
 {
+    [Authorize]
     public class CreateModel : PageModel
     {
         private readonly CSharpDB_AT.Data.CSharpDBATContext _context;

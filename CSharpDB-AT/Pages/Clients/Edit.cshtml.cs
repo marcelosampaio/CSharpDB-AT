@@ -8,9 +8,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using CSharpDB_AT.Data;
 using CSharpDB_AT.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CSharpDB_AT.Pages.Clients
 {
+    [Authorize]
     public class EditModel : PageModel
     {
         private readonly CSharpDB_AT.Data.CSharpDBATContext _context;

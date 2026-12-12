@@ -16,5 +16,7 @@ public class Cliente
     [StringLength(150, ErrorMessage = "O e-mail deve ter no máximo 150 caracteres.")]
     public string Email { get; set; } = string.Empty;
 
+    public DateTime? DeletedAt { get; set; }
+    
     public List<Reserva> Reservas { get; set; } = [];
 }

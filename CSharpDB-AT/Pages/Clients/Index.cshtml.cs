@@ -2,8 +2,11 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using CSharpDB_AT.Data;
 using CSharpDB_AT.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CSharpDB_AT.Pages.Clients;
+
+[Authorize]
 
 public class IndexModel : PageModel
 {

@@ -18,6 +18,9 @@ public class CSharpDBATContext : DbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        
+        modelBuilder.Entity<Cliente>()
+            .HasQueryFilter(cliente => cliente.DeletedAt == null);
 
         modelBuilder.Entity<Reserva>()
             .HasOne(reserva => reserva.Cliente)
